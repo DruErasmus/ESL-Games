@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Explorers – English words lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#3ec5ff;--deep:#2b1a7a;--sun:#ffd23f;--pink:#ff4f9a;--mint:#3ddc97;--ink:#1d1537;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.5 Rubik,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#7b5cff 0,transparent 40%),radial-gradient(circle at 90% 30%,#ff4f9a 0,transparent 35%),linear-gradient(160deg,#2b1a7a,#1a8fd6 70%,#3ec5ff);min-height:100vh;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Baloo 2",Rubik,sans-serif;line-height:1.05;margin:0}
+.he{font-family:Rubik,sans-serif;direction:rtl;unicode-bidi:isolate}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:44px;padding:8px 18px;font-weight:700}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{color:#fff;text-align:center;padding:26px 16px 8px}
+header h1{font-size:clamp(40px,7vw,72px);color:var(--sun);text-shadow:0 5px 0 #e2551f,0 10px 22px rgba(0,0,0,.35);letter-spacing:1px}
+header p{margin:6px 0 0;font-size:18px;opacity:.95}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 8px;position:sticky;top:0;z-index:5;background:rgba(43,26,122,.85);backdrop-filter:blur(6px)}
+nav button{background:#fff;color:var(--deep);box-shadow:0 4px 0 #c9c2ee}
+nav button.on{background:var(--sun);box-shadow:0 4px 0 #d59a00}
+.panel{display:none}.panel.on{display:block}
+.box{background:var(--card);border-radius:28px;padding:22px;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.title{color:#fff;text-align:center;margin:18px 0 12px}
+.title h2{font-size:clamp(32px,5vw,48px);color:#fff;text-shadow:0 4px 0 var(--pink)}
+.title p{margin:4px 0 0}
+</style>
+<header>
+  <h1>Word Explorers</h1>
+  <p>52 English words · learn them, play with them, then take the picture test!</p>
+</header>
+<nav id="nav">
+  <button data-p="plan">Teacher plan</button>
+  <button data-p="learn" class="on">1 · Picture words</button>
+  <button data-p="flash">2 · Flashcards</button>
+  <button data-p="match">3 · Match game</button>
+  <button data-p="quiz">4 · Picture test</button>
+  <button data-p="talk">5 · Talk time</button>
+  <label style="color:#fff;display:flex;align-items:center;gap:6px;font-size:14px">Voice <select id="voice" style="font:inherit;font-size:16px;border-radius:12px;padding:6px;min-height:44px;max-width:220px"></select></label>
+</nav>
+
+<main class="wrap">
+
+<style>
+.plan ol{padding-inline-start:22px;margin:10px 0}.plan li{margin:8px 0}
+.plan h3{font-size:28px;color:var(--deep)}
+.tip{background:#fff6cc;border-radius:16px;padding:12px 16px;margin-top:12px}
+</style>
+<section id="plan" class="panel">
+  <div class="title"><h2>Teacher plan</h2><p>About 45 minutes · age 9 · Hebrew speaker</p></div>
+  <div class="box plan">
+    <h3>Goal: read each word and know what it means in Hebrew</h3>
+    <ol>
+      <li><b>Warm-up (5 min) – Talk time.</b> Ask the get-to-know-you questions. The child answers in full sentences.</li>
+      <li><b>Picture words (10 min).</b> Go through one group at a time. Each card shows the picture and the Hebrew word. The child says the English word, then taps the card to see and hear it, and reads it aloud.</li>
+      <li><b>Flashcards (10 min).</b> Look at the picture and the Hebrew word, say it in English, then flip to check the English word. Tap "I knew it" or "Again". Words marked "Again" come back until they are learned. Turn off "Hebrew first" to practise English to Hebrew, or turn on "Hide pictures" for a harder round.</li>
+      <li><b>Match game (5 min).</b> Find the English word that goes with each Hebrew word. Race the clock!</li>
+      <li><b>Picture test (10 min).</b> Look at the picture and choose the right English word. In round 2, read the English word and choose the Hebrew meaning. The end screen lists the words to practise.</li>
+      <li><b>Wrap-up (5 min).</b> Praise the score and send the "words to practise" list home.</li>
+    </ol>
+    <div class="tip"><b>Tip:</b> make it a game. Every correct answer earns a star, and 10 stars wins a "Word Explorer" badge. Use the parents' answer key to check the Hebrew.</div>
+  </div>
+</section>
+
+<style>
+.groups{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.groups button{background:rgba(255,255,255,.18);color:#fff;border:2px solid rgba(255,255,255,.5)}
+.groups button.on{background:var(--pink);border-color:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.wc{background:#fff;border-radius:22px;padding:8px 8px 10px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .15s;border:0;color:var(--ink);display:block;width:100%}
+.wc:hover{transform:translateY(-4px) rotate(-1deg)}
+.pic{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#ffe57a,#ff9ec9);display:grid;place-items:center}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic .alt{font:800 26px "Baloo 2";color:var(--deep);padding:6px}
+.wc .en{font:800 28px/1.1 "Baloo 2";margin-top:8px;color:var(--deep)}
+.wc .he{font-size:26px;font-weight:700;color:var(--deep);margin-top:8px}
+.wc .en{visibility:hidden;color:var(--pink)}
+.wc.show .en{visibility:visible}
+.hint{color:#fff;text-align:center;margin:0 0 12px}
+</style>
+<section id="learn" class="panel on">
+  <div class="title"><h2>Picture words</h2></div>
+  <p class="hint">Look at the picture and the Hebrew word. Say it in English, then tap the card to see and hear the English word.</p>
+  <div class="groups" id="groups"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+.fl-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;color:#fff;margin-bottom:14px}
+.tog{background:rgba(255,255,255,.18);color:#fff;border:2px solid rgba(255,255,255,.5)}
+.tog.on{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.stage{perspective:1200px;max-width:440px;margin:0 auto}
+.flip{position:relative;width:100%;aspect-ratio:3/4;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flip.turn{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:30px;background:#fff;box-shadow:0 12px 0 rgba(0,0,0,.2);padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.face.back{transform:rotateY(180deg);background:linear-gradient(160deg,var(--sun),#ff9a3c)}
+.face .pic{width:100%}
+.face .en{font:800 52px/1 "Baloo 2";color:var(--deep)}
+.face .he{font-size:46px;font-weight:700;color:var(--deep)}
+.face small{color:#6b6390}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.yes{background:var(--mint);box-shadow:0 5px 0 #1f9e69;font-size:20px}
+.no{background:var(--pink);color:#fff;box-shadow:0 5px 0 #c42a6c;font-size:20px}
+.ghost{background:#fff;color:var(--deep);box-shadow:0 5px 0 #c9c2ee}
+.bar{height:16px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;max-width:440px;margin:0 auto 14px}
+.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+.stars{font:800 22px "Baloo 2";color:var(--sun)}
+</style>
+<section id="flash" class="panel">
+  <div class="title"><h2>Flashcard game</h2></div>
+  <div class="fl-top">
+    <span>Words:</span><select id="flGroup" style="font:inherit;font-size:16px;border-radius:12px;padding:8px;min-height:44px"></select>
+    <button class="tog on" id="flHe">Hebrew first</button>
+    <button class="tog" id="flNoPic">Hide pictures</button>
+    <span class="stars" id="flStars"></span>
+  </div>
+  <div class="bar"><i id="flBar"></i></div>
+  <div class="stage">
+    <div class="flip" id="flCard" tabindex="0" aria-label="Flashcard, tap to flip">
+      <div class="face front" id="flFront"></div>
+      <div class="face back" id="flBack"></div>
+    </div>
+  </div>
+  <div class="row">
+    <button class="no" id="flAgain">Again</button>
+    <button class="ghost" id="flTurn">Flip</button>
+    <button class="yes" id="flKnew">I knew it!</button>
+  </div>
+</section>
+
+<style>
+.mt-head{display:flex;gap:14px;justify-content:center;color:#fff;font:800 24px "Baloo 2";margin-bottom:12px;flex-wrap:wrap}
+.mboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:900px;margin:0 auto}
+.mcol{display:grid;gap:12px}
+.tile{background:#fff;color:var(--deep);font:800 24px "Baloo 2";padding:10px;border-radius:18px;box-shadow:0 5px 0 #c9c2ee;display:flex;align-items:center;gap:10px;justify-content:center;min-height:70px}
+.tile.he{font:700 24px Rubik}
+.tile img{width:64px;height:48px;object-fit:cover;border-radius:10px}
+.tile.sel{background:var(--sun);box-shadow:0 5px 0 #d59a00}
+.tile.done{background:var(--mint);box-shadow:none;opacity:.55;pointer-events:none}
+.tile.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+<section id="match" class="panel">
+  <div class="title"><h2>Match game</h2><p style="color:#fff">Tap an English word, then tap its Hebrew meaning.</p></div>
+  <div class="mt-head"><span id="mtTime">0s</span><span id="mtLeft"></span></div>
+  <div class="mboard"><div class="mcol" id="mtEn"></div><div class="mcol" id="mtHe"></div></div>
+  <div class="row"><button class="ghost" id="mtNew">New round</button></div>
+</section>
+
+<style>
+.qbox{max-width:620px;margin:0 auto;text-align:center}
+.qbox .pic{max-width:420px;margin:0 auto;border-radius:24px;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.qword{font:800 60px "Baloo 2";color:#fff;text-shadow:0 5px 0 var(--pink);margin:30px 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.opts button{background:#fff;color:var(--deep);font:800 26px "Baloo 2";padding:14px;box-shadow:0 6px 0 #c9c2ee}
+.opts button.he{font:700 24px Rubik}
+.opts button.right{background:var(--mint);box-shadow:0 6px 0 #1f9e69}
+.opts button.wrong{background:var(--pink);color:#fff;box-shadow:0 6px 0 #c42a6c}
+.qtop{display:flex;justify-content:space-between;color:#fff;font:800 22px "Baloo 2";max-width:620px;margin:0 auto 10px;gap:10px;flex-wrap:wrap}
+.end{background:#fff;border-radius:30px;padding:26px;text-align:center}
+.end .score{font:800 72px "Baloo 2";color:var(--pink)}
+.prac{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.prac span{background:#fff0f6;border-radius:12px;padding:6px 12px;font-weight:600}
+.badge{display:inline-block;background:var(--sun);border-radius:99px;padding:8px 20px;font:800 24px "Baloo 2";margin:8px 0}
+</style>
+<section id="quiz" class="panel">
+  <div class="title"><h2>Picture test</h2></div>
+  <div class="row" id="qModes" style="margin:0 0 16px">
+    <button class="ghost" data-m="pic">Round 1: picture → English word</button>
+    <button class="ghost" data-m="he">Round 2: English word → Hebrew</button>
+  </div>
+  <div id="qArea"></div>
+</section>
+
+<style>
+.qs{display:grid;gap:14px;max-width:820px;margin:0 auto}
+.qcard{background:#fff;border-radius:22px;padding:16px 20px;box-shadow:0 6px 0 rgba(0,0,0,.18);display:grid;gap:6px}
+.qcard .q{font:800 30px "Baloo 2";color:var(--deep)}
+.qcard .a{font-size:20px;color:#3a2f6b}
+.qcard .he{color:var(--pink);font-weight:600;font-size:19px}
+.qcard button{justify-self:start;background:#eef6ff;color:var(--deep)}
+</style>
+<section id="talk" class="panel">
+  <div class="title"><h2>Talk time</h2><p style="color:#fff">Ask the question. The child answers in a full sentence.</p></div>
+  <div class="qs" id="qs"></div>
+</section>
+
+</main>
+
+<style>
+footer{color:rgba(255,255,255,.8);text-align:center;font-size:13px;padding:30px 16px}
+footer a{color:#fff}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:20}
+</style>
+<footer>Pictures from <a href="https://www.freepik.com">Freepik</a> (free licence, attribution required). An internet connection is needed for the pictures to load.</footer>
+<canvas id="confetti"></canvas>
+
+<script>
+{
+const F='https://img.magnific.com/free-psd/';
+const W=[
+['Family & school','family','משפחה','family-having-fun-amusement-park_23-2150204620'],
+['Family & school','brother','אח','https://img.magnific.com/free-photo/cute-cartoony-characters-hugging_23-2151012441'],
+['Family & school','sister','אחות','cute-3d-cartoon-characters-celebrating-friendship-icon_23-2151983384'],
+['Family & school','friend','חבר/ה','3d-rendering-birthday-icon-design_23-2151930917'],
+['Family & school','pupil','תלמיד/ה','cartoon-young-boy-illustration_23-2151263894'],
+['Family & school','lesson','שיעור','3d-rendering-classroom-girl-character_23-2151796674'],
+['Family & school','teacher','מורה','3d-rendering-business-woman-posing_23-2151363581'],
+['Family & school','class','כיתה','3d-illustration-school-classroom_23-2150939258'],
+['Family & school','school','בית ספר','3d-rendering-building-icon_23-2151897832'],
+['Family & school','board','לוח','classroom-setting-empty-desks-chalkboard-ready-students_632498-26264'],
+['Classroom things','computer','מחשב','retro-lavender-computer-blast-from-past_191095-83972'],
+['Classroom things','paper','נייר','pastel-colored-sticky-notes-stacked_191095-79245'],
+['Classroom things','book','ספר','3d-open-book-with-light-bulb-abc-blocks-pencil-early-learning-education_56104-3124'],
+['Classroom things','pencil','עיפרון','3d-pencil-icon-education-drawing-writing-concept_56104-3122'],
+['Classroom things','pen','עט','cute-blue-pen-stationery-office-tool-icon-3d-background-illustration_56104-2403'],
+['Classroom things','notebook','מחברת','3d-spiral-notebook-pen-with-stars-back-school-study-concept_56104-3116'],
+['Classroom things','eraser','מחק','3d-rendering-back-school-icon_23-2149589349'],
+['Classroom things','ruler','סרגל','ruler-sign-symbol-engineer-tools-construction-element-3d-icon-mockup-illustration_56104-2215'],
+['Classroom things','Art','אמנות','art-paintbrush-pallet-icon-isolated-3d-render-illustration_47987-7511'],
+['Food & feelings','food','אוכל / מזון','3d-illustration-with-animated-cartoon-food-still-life_23-2151232659'],
+['Food & feelings','breakfast','ארוחת בוקר','breakfast-item-icon-isolated-3d-render-ilustration_47987-11146'],
+['Food & feelings','lunch','ארוחת צהריים','3d-rendering-lunch-box_23-2151274477'],
+['Food & feelings','favorite','אהוב / מועדף','3d-illustration-valentines-day-celebration_23-2150060051'],
+['Food & feelings','new','חדש','yellow-gift-with-golden-ribbon-icon-sign-symbol-3d-background-illustration_56104-2422'],
+['Food & feelings','nice','נחמד','life-explosion-character-composition_23-2151777496'],
+['Food & feelings','old','ישן / זקן','3d-cartoon-men-illustration_1150-59044'],
+['Food & feelings','happy','שמח','cute-girl-kid-child-holding-trophy-jumping-cartoon-3d-character_56104-2484'],
+['Home & town','house / home','בית','three-dimensional-real-estate-icon-mock-up_23-2149729113'],
+['Home & town','town / city','עיר','3d-rendering-city-illustration_23-2151248263'],
+['Home & town','street','רחוב','3d-rendering-night-landscape-illustration_23-2150696486'],
+['Home & town','phone number','מספר טלפון','mobile-phone-icon-isolated-3d-render-illustration_47987-9654'],
+['Home & town','address','כתובת','3d-pastel-house-with-glowing-windows_272375-26258'],
+['Home & town','live','לגור','3d-rendering-family-scene_23-2150123723'],
+['Home & town','day','יום','cheerful-3d-cartoon-sun-icon-radiates-optimism-warmth_9975-131613'],
+['Home & town','week','שבוע','3d-cartoon-calendar-icon-scheduling-planning_84443-75502'],
+['Animals','animal','חיה','3d-illustration-with-animals_23-2150470229'],
+['Animals','pet','חיית מחמד','3d-illustration-with-pet-essential-icon_23-2151228815'],
+['Animals','bird','ציפור','3d-rendering-kawaii-animal-icon_23-2151646199'],
+['Animals','cat','חתול','3d-rendering-kawaii-animal-icon_23-2151646184'],
+['Animals','dog','כלב','3d-illustration-with-pet-essential-icon_23-2151228825'],
+['Animals','fly','לעוף','3d-illustration-plane-icon_23-2149975049'],
+['Action words','write','לכתוב','highschool-girl-character-rendering_23-2150700462'],
+['Action words','talk','לדבר','https://img.magnific.com/free-vector/boy-eating-mushroom-speech-balloon_1308-25095'],
+['Action words','see','לראות','3d-cartoon-men-illustration_1150-59018'],
+['Action words','look','להסתכל','3d-rendering-mike-pointing_23-2149312580'],
+['Action words','walk','ללכת','3d-rendering-travel-tourist_23-2149667941'],
+['Action words','learn','ללמוד','3d-rendering-afro-girl-classroom_23-2150915469'],
+['Action words','read','לקרוא','cute-girl-kid-reading-book-cartoon-3d-illustration-character_56104-2494'],
+['Action words','meet','לפגוש','happy-colleagues-shaking-hands-cheerful-business-agreement_191095-90356'],
+['Action words','want','לרצות','3d-rendering-cute-creature-icon_23-2151871407'],
+['Action words','have','יש (לי)','3d-rending-mike-playing-sport_23-2149321184'],
+['Action words','please','בבקשה','3d-cartoon-hands-prayer-gesture_84443-82871']
+].map(([g,en,he,f],i)=>({i,g,en,he,src:(f.startsWith('http')?f:F+f)+'.jpg?w=500'}));
+const GROUPS=[...new Set(W.map(w=>w.g))];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pic=w=>`<div class="pic"><img src="${w.src}" alt="${esc(w.en)}" loading="lazy" onerror="this.outerHTML='<span class=alt>${esc(w.en)}</span>'"></div>`;
+let voice=null;
+const PREF=[/natural/i,/neural/i,/google uk english female/i,/google us english/i,/sonia|libby|aria|jenny|ava|emma/i,/samantha|serena|kate|karen|moira/i,/female/i];
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));if(!vs.length)return;
+ const sel=$('#voice');const saved=(()=>{try{return localStorage.getItem('we-voice')}catch(e){return null}})();
+ voice=vs.find(v=>v.name===saved);if(!voice)for(const r of PREF){voice=vs.find(v=>r.test(v.name));if(voice)break}voice=voice||vs[0];
+ sel.innerHTML=vs.map(v=>`<option${v===voice?' selected':''}>${esc(v.name)}</option>`).join('')}catch(e){}}
+function say(t){try{const u=new SpeechSynthesisUtterance(t.replace(' / ',', '));if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-GB';u.rate=.9;u.pitch=1.1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+setTimeout(pickVoice,0);
+$('#voice').addEventListener('change',e=>{voice=speechSynthesis.getVoices().find(v=>v.name===e.target.value)||voice;try{localStorage.setItem('we-voice',voice.name)}catch(x){}say('Hello! Let\'s learn English.')});
+
+/* nav */
+const nav=$('#nav');
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;nav.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));window.scrollTo({top:0,behavior:'smooth'})});
+
+/* learn */
+let lg='All words';
+function drawGroups(){$('#groups').innerHTML=['All words',...GROUPS].map(g=>`<button class="${g===lg?'on':''}">${esc(g)}</button>`).join('')}
+function drawGrid(){const list=lg==='All words'?W:W.filter(w=>w.g===lg);$('#grid').innerHTML=list.map(w=>`<button class="wc" data-i="${w.i}">${pic(w)}<div class="he">${esc(w.he)}</div><div class="en">${esc(w.en)}</div></button>`).join('')}
+$('#groups').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lg=b.textContent;drawGroups();drawGrid()});
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.wc');if(!c)return;c.classList.toggle('show');if(c.classList.contains('show'))say(W[c.dataset.i].en)});
+drawGroups();drawGrid();
+
+/* flashcards */
+const fl={deck:[],cur:null,total:0,known:0,he:true,nopic:false};
+$('#flGroup').innerHTML=['All words',...GROUPS].map(g=>`<option>${esc(g)}</option>`).join('');
+function flStart(){const g=$('#flGroup').value;fl.deck=shuf(g==='All words'?W:W.filter(w=>w.g===g));fl.total=fl.deck.length;fl.known=0;flNext()}
+function flNext(){const c=$('#flCard');c.classList.remove('turn');
+ $('#flBar').style.width=(fl.known/fl.total*100)+'%';$('#flStars').textContent=fl.known+' / '+fl.total+' stars';
+ if(!fl.deck.length){$('#flFront').innerHTML=`<div class="big" style="font-size:54px;color:var(--pink)">All done!</div><div class="badge">Word Explorer</div><small>Choose more words or play again.</small>`;$('#flBack').innerHTML='';fl.cur=null;confetti();return}
+ const w=fl.cur=fl.deck[0];
+ const p=fl.nopic?'':pic(w);
+ const front=fl.he?`${p}<div class="he">${esc(w.he)}</div><small>What is it in English?</small>`:`${p}<div class="en">${esc(w.en)}</div><small>Read it! What does it mean in Hebrew?</small>`;
+ const back=fl.he?`<div class="en">${esc(w.en)}</div><div class="he" style="font-size:30px">${esc(w.he)}</div>`:`<div class="he">${esc(w.he)}</div><div class="en" style="font-size:34px">${esc(w.en)}</div>`;
+ setTimeout(()=>{$('#flFront').innerHTML=front;$('#flBack').innerHTML=back},c.classList.contains('turn')?250:0);
+ if(!fl.he)say(w.en)}
+function flFlip(){if(!fl.cur)return;const c=$('#flCard');c.classList.toggle('turn');if(fl.he&&c.classList.contains('turn'))say(fl.cur.en)}
+$('#flCard').addEventListener('click',flFlip);
+$('#flCard').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flFlip()}});
+$('#flTurn').addEventListener('click',flFlip);
+$('#flKnew').addEventListener('click',()=>{if(!fl.cur)return;fl.deck.shift();fl.known++;star();flNext()});
+$('#flAgain').addEventListener('click',()=>{if(!fl.cur)return;const w=fl.deck.shift();fl.deck.splice(Math.min(3,fl.deck.length),0,w);flNext()});
+$('#flGroup').addEventListener('change',flStart);
+$('#flHe').addEventListener('click',e=>{fl.he=!fl.he;e.target.classList.toggle('on',fl.he);flNext()});
+$('#flNoPic').addEventListener('click',e=>{fl.nopic=!fl.nopic;e.target.classList.toggle('on',fl.nopic);flNext()});
+flStart();
+
+/* match */
+let mt={sel:null,left:0,t0:0,timer:null};
+function mtNew(){const set=shuf(W).slice(0,6);mt.left=6;mt.sel=null;
+ $('#mtEn').innerHTML=shuf(set).map(w=>`<button class="tile" data-i="${w.i}"><img src="${w.src}" alt="" onerror="this.remove()">${esc(w.en)}</button>`).join('');
+ $('#mtHe').innerHTML=shuf(set).map(w=>`<button class="tile he" data-i="${w.i}">${esc(w.he)}</button>`).join('');
+ $('#mtLeft').textContent='6 pairs left';mt.t0=Date.now();clearInterval(mt.timer);mt.timer=setInterval(()=>$('#mtTime').textContent=Math.round((Date.now()-mt.t0)/1000)+'s',500)}
+$('#mtEn').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;$('#mtEn').querySelectorAll('.tile').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');mt.sel=b;say(W[b.dataset.i].en)});
+$('#mtHe').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b||!mt.sel)return;
+ if(b.dataset.i===mt.sel.dataset.i){b.classList.add('done');mt.sel.classList.add('done');mt.sel=null;mt.left--;star();
+  $('#mtLeft').textContent=mt.left?mt.left+' pairs left':'Brilliant! All matched';if(!mt.left){clearInterval(mt.timer);confetti()}}
+ else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}});
+$('#mtNew').addEventListener('click',mtNew);mtNew();
+
+/* quiz */
+const q={mode:'pic',list:[],n:0,score:0,miss:[]};
+$('#qModes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)qStart(b.dataset.m)});
+function qStart(m){q.mode=m;q.list=shuf(W);q.n=0;q.score=0;q.miss=[];qShow()}
+function qShow(){const A=$('#qArea');
+ if(q.n>=q.list.length){const pct=Math.round(q.score/q.list.length*100);
+  A.innerHTML=`<div class="end qbox"><div class="big" style="font-size:40px;color:var(--deep)">Test finished!</div><div class="score">${q.score} / ${q.list.length}</div>${pct>=80?'<div class="badge">Super Word Explorer</div>':''}
+  <p>${q.miss.length?'Words to practise:':'No mistakes – amazing!'}</p><div class="prac">${q.miss.map(w=>`<span>${esc(w.en)} – <span class="he">${esc(w.he)}</span></span>`).join('')}</div>
+  <div class="row"><button class="ghost" data-m="pic">Round 1 again</button><button class="ghost" data-m="he">Round 2</button></div></div>`;
+  A.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>qStart(b.dataset.m)));if(pct>=80)confetti();return}
+ const w=q.list[q.n];const opts=shuf([w,...shuf(W.filter(x=>x!==w&&x.he!==w.he)).slice(0,3)]);
+ const he=q.mode==='he';
+ A.innerHTML=`<div class="qbox"><div class="qtop"><span>Question ${q.n+1} of ${q.list.length}</span><span>${q.score} stars</span></div>
+ ${he?`<div class="qword">${esc(w.en)}</div><p style="color:#fff;margin-top:-16px">What does it mean in Hebrew?</p>`:pic(w)}
+ <div class="opts">${opts.map(o=>`<button class="${he?'he':''}" data-i="${o.i}">${esc(he?o.he:o.en)}</button>`).join('')}</div></div>`;
+ if(he)say(w.en);
+ A.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||A.dataset.lock)return;A.dataset.lock=1;
+  const ok=+b.dataset.i===w.i;b.classList.add(ok?'right':'wrong');
+  if(ok){q.score++;star()}else{q.miss.push(w);A.querySelector(`[data-i="${w.i}"]`).classList.add('right')}
+  if(!he)say(w.en);
+  setTimeout(()=>{delete A.dataset.lock;q.n++;qShow()},ok?900:1700)})}
+$('#qArea').innerHTML='<div class="end qbox"><div class="big" style="font-size:36px;color:var(--deep)">Ready for the test?</div><p>Choose Round 1 or Round 2 above. There are 52 questions in each round.</p></div>';
+
+/* talk */
+const QS=[['What’s your name?','My name is ______.','איך קוראים לך?'],['How old are you?','I am nine / ten years old.','בן/בת כמה את/ה?'],['Where do you live?','I live in Ganei Tikva.','איפה את/ה גר/ה?'],['What’s your favorite …?','My favorite color / lesson / pet is …','מה ה... האהוב עליך?'],['Do you have …?','Yes, I do. / No, I don’t.','האם יש לך...?']];
+$('#qs').innerHTML=QS.map(([a,b,c],i)=>`<div class="qcard"><div class="q">${esc(a)}</div><div class="a">${esc(b)}</div><div class="he">${esc(c)}</div><button data-i="${i}">Hear the question</button></div>`).join('');
+$('#qs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)say(QS[b.dataset.i][0])});
+
+/* stars + confetti */
+function star(){}
+const cv=$('#confetti'),cx=cv.getContext('2d');let parts=[],raf=null;
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;
+ const C=['#ffd23f','#ff4f9a','#3ddc97','#3ec5ff','#7b5cff'];
+ parts=Array.from({length:160},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,s:6+Math.random()*8,c:C[Math.random()*5|0],r:Math.random()*6}));
+ cancelAnimationFrame(raf);const t0=performance.now();
+ (function f(t){cx.clearRect(0,0,cv.width,cv.height);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.r+=.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}
+  if(t-t0<3500)raf=requestAnimationFrame(f);else cx.clearRect(0,0,cv.width,cv.height)})(t0)}
+}
+</script>
+</body>
+</html>
