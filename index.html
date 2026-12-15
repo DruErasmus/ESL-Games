@@ -44,7 +44,7 @@ nav button.on{background:var(--sun);box-shadow:0 4px 0 #d59a00}
   <button data-p="match">3 · Match game</button>
   <button data-p="quiz">4 · Picture test</button>
   <button data-p="talk">5 · Talk time</button>
-  <label style="color:#fff;display:flex;align-items:center;gap:6px;font-size:14px">Voice <select id="voice" style="font:inherit;font-size:16px;border-radius:12px;padding:6px;min-height:44px;max-width:220px"></select></label>
+  <label id="voiceWrap" style="color:#fff;display:flex;align-items:center;gap:6px;font-size:14px">Voice <select id="voice" style="font:inherit;font-size:16px;border-radius:12px;padding:6px;min-height:44px;max-width:220px"></select></label>
 </nav>
 
 <main class="wrap">
@@ -266,15 +266,27 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pic=w=>`<div class="pic"><img src="${w.src}" alt="${esc(w.en)}" loading="lazy" onerror="this.outerHTML='<span class=alt>${esc(w.en)}</span>'"></div>`;
 let voice=null;
-const PREF=[/natural/i,/neural/i,/google uk english female/i,/google us english/i,/sonia|libby|aria|jenny|ava|emma/i,/samantha|serena|kate|karen|moira/i,/female/i];
-function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));if(!vs.length)return;
- const sel=$('#voice');const saved=(()=>{try{return localStorage.getItem('we-voice')}catch(e){return null}})();
+const PREF=[/(ava|jenny|aria|emma|michelle).*natural/i,/natural/i,/neural/i,/google us english/i,/samantha/i,/ava|allison|susan|zira/i,/female/i];
+function pickVoice(){try{const all=speechSynthesis.getVoices();const us=all.filter(v=>/^en[-_]us/i.test(v.lang));const vs=us.length?us:all.filter(v=>/^en/i.test(v.lang));if(!vs.length)return;
+ const sel=$('#voice');const saved=(()=>{try{return localStorage.getItem('we-voice-us')}catch(e){return null}})();
  voice=vs.find(v=>v.name===saved);if(!voice)for(const r of PREF){voice=vs.find(v=>r.test(v.name));if(voice)break}voice=voice||vs[0];
  sel.innerHTML=vs.map(v=>`<option${v===voice?' selected':''}>${esc(v.name)}</option>`).join('')}catch(e){}}
-function say(t){try{const u=new SpeechSynthesisUtterance(t.replace(' / ',', '));if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-GB';u.rate=.9;u.pitch=1.1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let rec=null,actx=null,segs=null,src=null;
+async function loadVoice(){try{const r=await fetch('voice.mp3');if(!r.ok)return;const buf=await r.arrayBuffer();
+ actx=new (window.AudioContext||window.webkitAudioContext)();const ab=await new Promise((res,rej)=>actx.decodeAudioData(buf,res,rej));
+ const d=ab.getChannelData(0),fr=Math.round(ab.sampleRate*.01),n=Math.floor(d.length/fr),e=new Float32Array(n);let mx=0;
+ for(let i=0;i<n;i++){let s=0;for(let j=i*fr;j<(i+1)*fr;j++)s+=d[j]*d[j];e[i]=Math.sqrt(s/fr);if(e[i]>mx)mx=e[i]}
+ const th=mx*.03,runs=[];let st=-1;for(let i=0;i<n;i++){if(e[i]<th){if(st<0)st=i}else if(st>=0){if(st>0)runs.push([st,i]);st=-1}}
+ if(runs.length<56)return;const top=runs.slice().sort((a,b)=>(b[1]-b[0])-(a[1]-a[0])).slice(0,56).sort((a,b)=>a[0]-b[0]);
+ segs=[];for(let i=0;i<=56;i++){const s=i?Math.max(0,top[i-1][1]*.01-.06):0,en=i<56?top[i][0]*.01+.15:ab.duration;segs.push([s,en-s])}
+ rec=ab;const vw=$('#voiceWrap');if(vw)vw.style.display='none'}catch(x){rec=null}}
+loadVoice();
+function recIdx(t){const i=W.findIndex(w=>w.en===t);if(i>=0)return i;try{const k=QS.findIndex(q=>q[0]===t);if(k>=0)return 52+k}catch(x){}return -1}
+function say(t){const k=rec?recIdx(t):-1;if(k>=0&&segs[k]){try{actx.resume();if(src)try{src.stop()}catch(x){}src=actx.createBufferSource();src.buffer=rec;src.connect(actx.destination);src.start(0,segs[k][0],segs[k][1]);return}catch(x){}}
+ try{const u=new SpeechSynthesisUtterance(t.replace(' / ',', '));if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-US';u.rate=.9;u.pitch=1.1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 setTimeout(pickVoice,0);
-$('#voice').addEventListener('change',e=>{voice=speechSynthesis.getVoices().find(v=>v.name===e.target.value)||voice;try{localStorage.setItem('we-voice',voice.name)}catch(x){}say('Hello! Let\'s learn English.')});
+$('#voice').addEventListener('change',e=>{voice=speechSynthesis.getVoices().find(v=>v.name===e.target.value)||voice;try{localStorage.setItem('we-voice-us',voice.name)}catch(x){}say('Hello! Let\'s learn English.')});
 
 /* nav */
 const nav=$('#nav');
